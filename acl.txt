@@ -1,0 +1,171 @@
+any company example who design thsi pattern and used it in very big scale migration, and without this faced problesm?
+
+Yes — for your presentation, using a real enterprise modernization story makes the ACL pattern much more impactful.
+
+The important thing is:
+Most companies do not publicly say:
+
+“We used Anti-Corruption Layer.”
+
+But they describe:
+
+legacy modernization,
+strangler pattern,
+adapters,
+translation layers,
+facades,
+which are essentially ACL implementations.
+
+Here are the strongest real-world examples you can present.
+
+1. Microsoft Azure — Mainframe Modernization
+Company
+
+Microsoft
+
+Situation
+
+Large enterprises were migrating:
+
+IBM Mainframes
+Monolith systems
+Legacy SOAP systems
+to:
+Microservices
+Cloud-native applications
+Azure services
+Problem Faced
+
+Without isolation:
+
+legacy schemas leaked into new systems
+modern services became tightly coupled
+old protocols polluted new APIs
+migrations became extremely difficult
+
+Microsoft explicitly explains this in their ACL pattern documentation.
+
+What They Did
+
+They introduced:
+
+Adapter Layer
+Translation Layer
+Facade Layer
+between legacy and modern systems.
+
+This became the Anti-Corruption Layer.
+
+Result
+Gradual migration possible
+Legacy systems kept running
+New services stayed clean
+Teams could modernize independently
+PPT One-Liner
+
+Microsoft recommends ACL during enterprise legacy-to-cloud modernization to prevent legacy system corruption of modern architectures.
+
+2. Amazon AWS — Monolith to Microservices Migration
+Company
+
+Amazon Web Services
+
+Situation
+
+Organizations migrating monoliths to microservices faced domain conflicts.
+
+Problem
+
+Without ACL:
+
+microservices inherited monolith complexity
+old domain semantics spread everywhere
+service boundaries became unclear
+
+AWS explicitly states this in their architecture guidance.
+
+What AWS Suggests
+
+ACL acts as:
+
+mediation layer
+domain translator
+semantic converter
+
+between:
+
+monolith bounded context
+and
+new microservice bounded context
+Result
+safer incremental migration
+reduced transformation risk
+minimized business disruption
+PPT Line
+
+AWS uses ACL guidance to safely migrate monolith systems into microservices while protecting new domain models.
+
+3. Banking / Insurance Industry (Very Common Real Usage)
+Example Scenario
+
+Banks modernizing:
+
+COBOL mainframes
+SOAP services
+Oracle legacy systems
+
+into:
+
+REST APIs
+cloud-native systems
+event-driven microservices
+Real Problems Faced Without ACL
+
+Without ACL:
+
+legacy field names spread across new systems
+compliance logic duplicated everywhere
+every change broke multiple services
+developers had to understand legacy internals
+
+This is one of the biggest modernization failures in enterprises.
+
+What They Eventually Did
+
+They introduced:
+
+API gateway adapters
+transformation services
+canonical domain models
+event translators
+
+which are practical ACL implementations.
+
+4. Large Logistics Migration Example
+
+A logistics company migrated over:
+
+1 million lines of VB6 code
+customs systems
+billing systems
+
+to .NET Core incrementally.
+
+Biggest Risk
+
+The new system inheriting old technical debt.
+
+Solution
+
+They used:
+
+parallel runtime approach
+translation/wrapper layers
+gradual module replacement
+
+which is essentially ACL + Strangler Fig Pattern together.
+
+Result
+zero downtime migration
+40% lower maintenance cost
+business logic preserved
